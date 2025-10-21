@@ -1,0 +1,43 @@
+# Node modules
+node_modules/
+
+# SQLite database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Generated PDFs (user output)
+*.pdf
+!CBP_Form_7501.pdf
+!CBP_Form_3461.pdf
+!CBP_Form_HS7.pdf
+!EPA_Form_3520-1.pdf
+
+# Test files
+TEST_*.pdf
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.local
+
+# Build output
+dist/
+build/
+out/
+
+# Electron build
+release/

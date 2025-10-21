@@ -1,0 +1,54 @@
+{
+  "name": "customs-forms-desktop",
+  "version": "1.0.0",
+  "description": "Desktop application for processing customs XML files",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win",
+    "build": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "customs",
+    "xml",
+    "forms"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.3.11",
+    "electron-builder": "^24.6.4",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.6.0",
+    "electron-store": "^8.1.0",
+    "pdf-lib": "^1.17.1",
+    "xml2js": "^0.6.2",
+    "xmldom": "^0.6.0"
+  },
+  "build": {
+    "appId": "com.customs.forms",
+    "productName": "Customs Forms Processor",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CustomsFormsProcessor-Portable.exe"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "**/*",
+      "!dist",
+      "!node_modules/better-sqlite3/build/Release/obj",
+      "EPA_Form_3520-1.pdf",
+      "CBP_Form_7501.pdf",
+      "CBP_Form_3461.pdf"
+    ]
+  }
+}

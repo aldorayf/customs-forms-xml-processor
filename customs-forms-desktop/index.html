@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customs Forms Desktop - XML Processor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stats-bar {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 20px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #16a085 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .import-zone {
+            border: 3px dashed #3498db;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .import-zone:hover, .import-zone.dragover {
+            background: #e3f2fd;
+            border-color: #2c3e50;
+        }
+
+        .import-zone h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .import-zone p {
+            color: #7f8c8d;
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .entry-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .info-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #2c3e50;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .progress-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+        }
+
+        .progress-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            min-width: 400px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .entries-list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+
+        .entry-row {
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .entry-row:hover {
+            background: #f8f9fa;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #27ae60;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 2000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        .notification.warning {
+            background: #f39c12;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .search-section, .header, .import-zone {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Customs Forms Desktop Processor</h1>
+        <p>High-performance XML processing with unlimited storage</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Total Entries:</span>
+                <span class="stat-value" id="totalEntries">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Database Size:</span>
+                <span class="stat-value" id="dbSize">0 MB</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Last Update:</span>
+                <span class="stat-value" id="lastUpdate">Never</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="search-section">
+            <div class="import-zone" id="dropZone">
+                <h3>📁 Drop XML Files Here</h3>
+                <p>Or click to browse (Ctrl+O for files, Ctrl+Shift+O for folder)</p>
+            </div>
+
+            <div class="search-row">
+                <input type="text"
+                       id="searchInput"
+                       class="search-input"
+                       placeholder="Enter Shipper Reference Number (e.g., JP20496806)">
+                <button class="btn btn-primary" onclick="searchEntry()">Search</button>
+                <button class="btn btn-success" onclick="showAllEntries()">List All</button>
+                <button class="btn btn-danger" onclick="clearDatabase()">Clear Database</button>
+            </div>
+        </div>
+
+        <div id="resultsSection" class="results-section">
+            <div class="entry-info">
+                <h2>Entry Information</h2>
+                <div class="info-grid" id="entryInfoGrid"></div>
+            </div>
+            <div class="form-buttons">
+                <button class="btn btn-success" onclick="generateForm('3461')">Generate Form 3461</button>
+                <button class="btn btn-success" onclick="generateForm('3520-1')">Generate Form 3520-1</button>
+                <button class="btn btn-success" onclick="generateForm('7501')">Generate Form 7501</button>
+                <button class="btn btn-success" onclick="generateForm('HS-7')">Generate Form HS-7</button>
+                <button class="btn btn-primary" onclick="printAllForms()">Print All Forms</button>
+            </div>
+        </div>
+
+        <div id="entriesListSection" class="results-section" style="display: none;">
+            <h2>All Entries</h2>
+            <div class="entries-list" id="entriesList"></div>
+        </div>
+    </div>
+
+    <div class="progress-modal" id="progressModal">
+        <div class="progress-content">
+            <h3>Importing XML Files...</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            <p id="progressText">Processing...</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <div id="formPreview" style="display: none;"></div>
+
+    <script src="renderer.js"></script>
+    <script src="form-3461-official.js"></script>
+    <script src="form-3520-1-official.js"></script>
+    <script src="form-7501.js"></script>
+    <script src="form-7501-official.js"></script>
+    <script src="form-hs7.js"></script>
+</body>
+</html>
